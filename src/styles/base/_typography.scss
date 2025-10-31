@@ -1,0 +1,209 @@
+// Enhanced typography with responsive scales and new color palette
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: var(--space-4);
+    line-height: var(--line-height-tight);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary); // Используем новый темно-синий
+    font-family: var(--font-heading); // Используем Manrope
+  }
+  
+  // Responsive heading sizes with fluid typography where possible
+  h1 {
+    font-size: var(--text-4xl);
+    
+    @include tablet-up {
+      font-size: var(--text-5xl);
+    }
+    
+    @include desktop-up {
+      font-size: var(--text-6xl);
+    }
+  }
+  
+  h2 {
+    font-size: var(--text-3xl);
+    
+    @include tablet-up {
+      font-size: var(--text-4xl);
+    }
+  }
+  
+  h3 {
+    font-size: var(--text-2xl);
+    
+    @include tablet-up {
+      font-size: var(--text-3xl);
+    }
+  }
+  
+  h4 {
+    font-size: var(--text-xl);
+    
+    @include tablet-up {
+      font-size: var(--text-2xl);
+    }
+  }
+  
+  h5 {
+    font-size: var(--text-lg);
+    
+    @include tablet-up {
+      font-size: var(--text-xl);
+    }
+  }
+  
+  h6 {
+    font-size: var(--text-base);
+    
+    @include tablet-up {
+      font-size: var(--text-lg);
+    }
+  }
+  
+  // Paragraph styles
+  p {
+    margin-bottom: var(--space-4);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-primary); // Используем новый темно-синий
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  // Link styles with better interaction
+  a {
+    color: var(--color-primary-500); // Используем основной синий #0C8CE9
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    
+    &:hover,
+    &:focus {
+      color: var(--color-primary-600); // Более темный синий при ховере
+      text-decoration: underline;
+    }
+    
+    // Safari specific
+    @include mobile-only {
+      touch-action: manipulation; // Better touch handling
+    }
+  }
+  
+  // Text variants
+  .text {
+    // Sizes
+    &-xs { font-size: var(--text-xs); }
+    &-sm { font-size: var(--text-sm); }
+    &-base { font-size: var(--text-base); }
+    &-lg { font-size: var(--text-lg); }
+    &-xl { font-size: var(--text-xl); }
+    &-2xl { font-size: var(--text-2xl); }
+    &-3xl { font-size: var(--text-3xl); }
+    &-4xl { font-size: var(--text-4xl); }
+    &-5xl { font-size: var(--text-5xl); }
+    &-6xl { font-size: var(--text-6xl); }
+    
+    // Weights
+    &-light { font-weight: 300; }
+    &-normal { font-weight: var(--font-weight-normal); }
+    &-medium { font-weight: var(--font-weight-medium); }
+    &-semibold { font-weight: var(--font-weight-semibold); }
+    &-bold { font-weight: var(--font-weight-bold); }
+    
+    // Colors - ОБНОВЛЕННЫЕ ЦВЕТА
+    &-primary { color: var(--color-text-primary); }        // #081862
+    &-secondary { color: var(--color-text-secondary); }    // #00477A
+    &-tertiary { color: var(--color-text-tertiary); }      // #8087AF
+    &-inverse { color: var(--color-text-inverse); }
+    &-success { color: var(--color-success); }
+    &-warning { color: var(--color-warning); }
+    &-error { color: var(--color-error); }
+    
+    // Alignment
+    &-left { text-align: left; }
+    &-center { text-align: center; }
+    &-right { text-align: right; }
+    
+    // Transformation
+    &-uppercase { text-transform: uppercase; }
+    &-lowercase { text-transform: lowercase; }
+    &-capitalize { text-transform: capitalize; }
+    
+    // Decoration
+    &-underline { text-decoration: underline; }
+    &-line-through { text-decoration: line-through; }
+    &-no-underline { text-decoration: none; }
+    
+    // Whitespace
+    &-truncate {
+      @include text-ellipsis;
+    }
+    
+    &-break-words {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+  }
+  
+  // Code and preformatted text
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+  
+  code {
+    background-color: var(--color-background-secondary); // Светло-синий фон
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-secondary);
+  }
+  
+  pre {
+    background-color: var(--color-background-secondary); // Светло-синий фон
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    border: 1px solid var(--color-border-secondary);
+    
+    code {
+      background: none;
+      padding: 0;
+      border: none;
+    }
+  }
+  
+  // Special text styles for the new color scheme
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  .muted {
+    color: var(--color-text-tertiary);
+  }
+  
+  .accent {
+    color: var(--color-primary-500);
+  }
+  
+  // Manrope font specific optimizations
+  // Manrope хорошо работает с этими настройками:
+  body {
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    text-rendering: optimizeLegibility;
+  }
+  
+  // Better letter spacing for headings with Manrope
+  h1, h2, h3 {
+    letter-spacing: -0.025em;
+  }
+  
+  h4, h5, h6 {
+    letter-spacing: -0.015em;
+  }

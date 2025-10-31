@@ -1,0 +1,65 @@
+@import '../HeroSection.scss';
+
+.hero-sm {
+  background-color: #f0f9ff;
+  min-height: 490px;
+  
+  .hero-content {
+    min-height: 490px;
+    padding: 20px;
+
+  }
+  
+  .title-group {
+    .hero-title {
+      font-size: 45px;
+      letter-spacing: -2px;
+    }
+    
+    .hero-sync {
+      font-size: 45px;
+      letter-spacing: -2px;
+      position: absolute;
+      left: 295px;
+      top: 122px;
+      
+    }
+  }
+  
+  .bottom-group {
+    @include flex-column-reverce();
+    gap: 20px;
+  }
+  
+  .buttons-group {
+    @include flex-column-reverce();
+    gap: 15px;
+    width: 100%;
+  }
+  
+  .hero-description {
+    font-size: 15px;
+    line-height: 1.2;
+    width: 100%;
+  }
+  
+  .hero-button {
+    width: 100%;
+    border-radius: 12px;
+  }
+}
+
+// Адаптация для SM
+@media (min-width: 480px) and (max-width: 639px) {
+  .hero-sm {
+    .title-group {
+      .hero-title {
+        font-size: 42px;
+      }
+      
+      .hero-sync {
+        font-size: 42px;
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+@import './breakpoints';
+
+// ===== RESPONSIVE MIXINS =====
+
+// Mobile-first миксины
+  @mixin mobile-up {
+    @media (min-width: #{map-get($breakpoints, mobile)}) {
+      @content;
+    }
+  }
+  
+  @mixin tablet-up {
+    @media (min-width: #{map-get($breakpoints, tablet)}) {
+      @content;
+    }
+  }
+  
+  @mixin desktop-up {
+    @media (min-width: #{map-get($breakpoints, desktop)}) {
+      @content;
+    }
+  }
+  
+  @mixin large-up {
+    @media (min-width: #{map-get($breakpoints, large)}) {
+      @content;
+    }
+  }
+  
+  // Desktop-first миксины
+  @mixin mobile-only {
+    @media (max-width: #{map-get($breakpoints, tablet) - 1px}) {
+      @content;
+    }
+  }
+  
+  @mixin tablet-only {
+    @media (min-width: #{map-get($breakpoints, tablet)}) and (max-width: #{map-get($breakpoints, desktop) - 1px}) {
+      @content;
+    }
+  }
+
+// ===== SAFARI MIXINS =====
+
+// Миксин для sticky элементов в Safari
+@mixin safari-sticky {
+  position: -webkit-sticky; // Префикс для Safari
+  position: sticky;
+}
+
+// Миксин для flexbox в Safari
+@mixin safari-flex {
+  display: -webkit-flex;
+  display: flex;
+}
+
+// Миксин для grid в Safari
+@mixin safari-grid {
+  display: -webkit-grid;
+  display: grid;
+}
+
+// Миксин для backdrop-filter в Safari
+@mixin safari-backdrop-blur($blur: 10px) {
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
+
+// Миксин для input фиксов в iOS
+@mixin safari-input-fix {
+  font-size: rem(16px); // Предотвращает zoom в iOS
+  
+  @include mobile-only {
+    -webkit-appearance: none;
+    border-radius: var(--radius-base);
+    
+    &:focus {
+      font-size: rem(16px);
+    }
+  }
+}
+
+// ===== UTILITY MIXINS =====
+
+// Миксин для скрытия элемента визуально, но оставляя для скринридеров
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Миксин для обрезки текста с многоточием
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Миксин для многострочной обрезки текста
+@mixin text-ellipsis-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Миксин для fluid typography
+@mixin fluid-type($min-size, $max-size, $min-width: 320px, $max-width: 1440px) {
+  font-size: fluid-type($min-size, $max-size, $min-width, $max-width);
+}
+
+// Добавь эти миксины в существующий файл:
+
+// Aspect ratio миксин
+@mixin aspect-ratio($width, $height) {
+    position: relative;
+    
+    &::before {
+      content: '';
+      display: block;
+      padding-top: ($height / $width) * 100%;
+    }
+    
+    > * {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+  
+  // Container query миксин (для будущего)
+  @mixin container-min-width($width) {
+    @container (min-width: #{$width}) {
+      @content;
+    }
+  }
+  
+  // High DPI миксин
+  @mixin retina {
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      @content;
+    }
+  }

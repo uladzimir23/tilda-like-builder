@@ -1,0 +1,71 @@
+// Scaling utilities for consistent visual appearance
+
+// Функция для масштабирования с учетом viewport-scale
+@function scaled($value) {
+    @return calc(#{$value} / var(--viewport-scale, 1));
+  }
+  
+  // Миксины для адаптивного масштабирования
+  @mixin scale-text($min-size, $max-size) {
+    font-size: scaled($min-size);
+    
+    @include tablet-up {
+      font-size: scaled($max-size);
+    }
+  }
+  
+  @mixin scale-padding($min-padding, $max-padding) {
+    padding: scaled($min-padding);
+    
+    @include tablet-up {
+      padding: scaled($max-padding);
+    }
+  }
+  
+  @mixin scale-margin($min-margin, $max-margin) {
+    margin: scaled($min-margin);
+    
+    @include tablet-up {
+      margin: scaled($max-margin);
+    }
+  }
+  
+  // Классы для ручного масштабирования
+  .scale {
+    &-text {
+      font-size: scaled(16px);
+    }
+    
+    &-padding {
+      padding: scaled(16px);
+    }
+    
+    &-margin {
+      margin: scaled(16px);
+    }
+    
+    &-width {
+      width: scaled(100%);
+    }
+    
+    &-height {
+      height: scaled(100%);
+    }
+  }
+  
+  // Debug класс для визуализации масштаба
+  .scale-debug {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    z-index: 10000;
+    
+    &::before {
+      content: 'Scale: ' attr(data-scale);
+    }
+  }

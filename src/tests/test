@@ -1,0 +1,15 @@
+<img
+  loading="lazy"
+  src={imageUrl}
+  alt="description"
+/>
+
+// Используйте React.memo для предотвращения лишних рендеров
+const HeavyComponent = React.memo(({ data }) => {
+  return <div>{/* ... */}</div>;
+});
+
+// Оптимизируйте обработчики с useCallback
+const handleClick = useCallback(() => {
+  // логика
+}, [dependencies]);

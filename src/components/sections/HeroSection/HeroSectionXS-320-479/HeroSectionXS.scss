@@ -1,0 +1,74 @@
+@import '../HeroSection.scss';
+
+.hero-xs {
+  background-color: #f9f8fd;
+  min-height: 550px;
+  
+  .hero-content {
+    min-height: 550px;
+    padding: 20px;
+
+  }
+  
+  .title-group {
+    margin-bottom: 20px;
+
+    
+    .hero-title {
+      margin: 0 5px;
+      font-size: 27px !important;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      font-weight: 600;
+    }
+    
+    .hero-sync {
+      font-size: 27px;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      font-weight: 600;
+      position: absolute;
+      left: 183px;
+      top: 85px;
+
+    }
+  }
+  
+  .bottom-group {
+    @include flex-column-reverce();
+    gap: 20px;
+    
+    .buttons-group {
+      @include flex-column-reverce();
+      gap: 10px;
+      width: 100%;
+    }
+    
+    .hero-description {
+      margin: 0 5px;
+      font-size: 12px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+  }
+  
+  .hero-button {
+    width: 100%;
+    max-width: 280px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 10px;
+  }
+}
+
+// Мобильная адаптация
+@media (max-width: 479px) {
+  .hero-xs {
+    .title-group {
+      .hero-sync {
+        transform: none;
+        display: block;
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+// Safari-specific fixes
+
+// Функция для безопасной высоты в Safari
+@function safari-safe-vh($percent) {
+    @return calc(var(--vh, 1vh) * #{$percent});
+  }
+  
+  // Миксин для sticky элементов в Safari
+  @mixin safari-sticky {
+    position: -webkit-sticky;
+    position: sticky;
+  }
+  
+  // Миксин для backdrop-filter в Safari
+  @mixin safari-backdrop-blur($blur: 10px) {
+    backdrop-filter: blur($blur);
+    -webkit-backdrop-filter: blur($blur);
+  }
+  
+  // Миксин для input фиксов в iOS
+  @mixin safari-input-fix {
+    font-size: rem(16px);
+    
+    @media (max-width: 768px) {
+      -webkit-appearance: none;
+      border-radius: 4px;
+      
+      &:focus {
+        font-size: rem(16px);
+      }
+    }
+  }

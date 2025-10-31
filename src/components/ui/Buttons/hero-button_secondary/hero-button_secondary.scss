@@ -1,0 +1,143 @@
+.hero-button-secondary {
+    position: relative;
+    width: 200px;
+    padding: 16px 32px;
+    font-size: 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    background: transparent;
+    color: #333;
+    border: 2px solid #e2e8f0;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+    
+    .button-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      color: inherit;
+    }
+    
+    .button-text {
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    
+    .button-icon {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    
+    .magnetic-area {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      z-index: 1;
+    }
+    
+    &:hover {
+      border-color: transparent;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+      
+      &::before {
+        opacity: 1;
+      }
+      
+      .button-content {
+        transform: translateX(4px);
+      }
+      
+      .button-icon {
+        transform: translateX(6px);
+      }
+      
+      .magnetic-area {
+        animation: magneticPull 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+    }
+    
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+    }
+  }
+  
+  // Анимация magnetic эффекта
+  @keyframes magneticPull {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  // Адаптация для разных размеров
+  @media (max-width: 1199px) {
+    .hero-button-secondary {
+      width: 180px;
+      
+      &:hover .button-icon {
+        transform: translateX(4px);
+      }
+    }
+  }
+  
+  // Поддержка reduced motion
+  @media (prefers-reduced-motion: reduce) {
+    .hero-button-secondary {
+      transition: opacity 0.4s ease;
+      
+      &:hover {
+        transform: none;
+      }
+      
+      .button-content,
+      .button-icon {
+        transition: none;
+      }
+      
+      .magnetic-area {
+        animation: none;
+      }
+    }
+  }

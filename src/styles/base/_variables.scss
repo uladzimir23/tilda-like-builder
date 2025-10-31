@@ -1,0 +1,152 @@
+// ===== CSS CUSTOM PROPERTIES =====
+:root {
+    // ===== ЦВЕТА =====
+    // Primary colors (основная палитра на основе #0C8CE9)
+    --color-primary-50: #f0f9ff;
+    --color-primary-100: #e0f2fe;
+    --color-primary-200: #bae6fd;
+    --color-primary-300: #7dd3fc;
+    --color-primary-400: #38bdf8;
+    --color-primary-500: #0C8CE9;  // ОСНОВНОЙ СИНИЙ - обновленный
+    --color-primary-600: #0a76c4;
+    --color-primary-700: #0861a0;
+    --color-primary-800: #064b7c;
+    --color-primary-900: #043658;
+    
+    // Secondary colors (дополнительные - оставляем гармоничную палитру)
+    --color-secondary-50: #f8fafc;
+    --color-secondary-100: #f1f5f9;
+    --color-secondary-200: #e2e8f0;
+    --color-secondary-300: #cbd5e1;
+    --color-secondary-400: #94a3b8;
+    --color-secondary-500: #64748b;
+    --color-secondary-600: #475569;
+    --color-secondary-700: #334155;
+    --color-secondary-800: #1e293b;
+    --color-secondary-900: #0f172a;
+    
+    // Semantic colors (семантические цвета)
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+    --color-info: #3b82f6;
+    
+    // ===== ТЕКСТ =====
+    --color-text-primary: #081862;        // ТЕМНО-СИНИЙ
+    --color-text-secondary: #00477A;      // СИНИЙ
+    --color-text-tertiary: #8087AF;       // СВЕТЛО-СИНИЙ/СЕРЫЙ
+    --color-text-inverse: #ffffff;
+    
+    // ===== ФОНЫ =====
+    --color-background-primary: #F9F8FD;   // ОЧЕНЬ СВЕТЛЫЙ ФИОЛЕТОВЫЙ
+    --color-background-secondary: #F0F9FF; // СВЕТЛО-СИНИЙ
+    --color-background-tertiary: #F2FAFF;  // ОЧЕНЬ СВЕТЛЫЙ СИНИЙ
+    
+    // ===== НАЛОЖЕНИЯ =====
+    --color-background-overlay-primary: rgba(62, 146, 204, 0.15);   // ПРОЗРАЧНЫЙ СИНИЙ
+    --color-background-overlay-secondary: rgba(25, 2, 43, 0.5);     // ПРОЗРАЧНЫЙ ТЕМНЫЙ ФИОЛЕТОВЫЙ
+    
+    // ===== ГРАНИЦЫ =====
+    --color-border-primary: #0C8CE9;       // ОСНОВНОЙ СИНИЙ
+    --color-border-secondary: #DBE1FF;     // СВЕТЛО-СИНИЙ
+    
+    // ===== ФОКУС =====
+    --color-border-focus: var(--color-primary-500);
+    
+    // ===== ТИПОГРАФИКА =====
+    // Font families - ОБНОВЛЕННЫЕ ШРИФТЫ
+    --font-primary: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
+    
+    // Font sizes (используем rem для scalability)
+    --text-xs: #{rem(12px)};
+    --text-sm: #{rem(14px)};
+    --text-base: #{rem(16px)};
+    --text-lg: #{rem(18px)};
+    --text-xl: #{rem(20px)};
+    --text-2xl: #{rem(24px)};
+    --text-3xl: #{rem(30px)};
+    --text-4xl: #{rem(36px)};
+    --text-5xl: #{rem(48px)};
+    --text-6xl: #{rem(60px)};
+    
+    // Line heights
+    --line-height-tight: 1.25;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+    
+    // Font weights
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    // ===== ОТСТУПЫ И РАЗМЕРЫ =====
+    // Spacing scale (используем rem)
+    --space-1: #{rem(4px)};
+    --space-2: #{rem(8px)};
+    --space-3: #{rem(12px)};
+    --space-4: #{rem(16px)};
+    --space-5: #{rem(20px)};
+    --space-6: #{rem(24px)};
+    --space-8: #{rem(32px)};
+    --space-10: #{rem(40px)};
+    --space-12: #{rem(48px)};
+    --space-16: #{rem(64px)};
+    --space-20: #{rem(80px)};
+    --space-24: #{rem(96px)};
+    
+    // Border radius
+    --radius-sm: #{rem(4px)};
+    --radius-base: #{rem(6px)};
+    --radius-md: #{rem(8px)};
+    --radius-lg: #{rem(12px)};
+    --radius-xl: #{rem(16px)};
+    --radius-2xl: #{rem(24px)};
+    --radius-full: 9999px;
+  
+    // Shadows
+    --shadow-sm: 0 1px 2px 0 rgba(8, 24, 98, 0.05);
+    --shadow-base: 0 1px 3px 0 rgba(8, 24, 98, 0.1), 0 1px 2px 0 rgba(8, 24, 98, 0.06);
+    --shadow-md: 0 4px 6px -1px rgba(8, 24, 98, 0.1), 0 2px 4px -1px rgba(8, 24, 98, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(8, 24, 98, 0.1), 0 4px 6px -2px rgba(8, 24, 98, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(8, 24, 98, 0.1), 0 10px 10px -5px rgba(8, 24, 98, 0.04);
+    
+    // Z-index scale
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    
+    // ===== SAFARI SPECIFIC =====
+    // Safe area insets для новых iPhone с "чёлкими"
+    --safe-area-inset-top: env(safe-area-inset-top);
+    --safe-area-inset-right: env(safe-area-inset-right);
+    --safe-area-inset-bottom: env(safe-area-inset-bottom);
+    --safe-area-inset-left: env(safe-area-inset-left);
+  }
+  
+  // ===== ТЁМНАЯ ТЕМА (адаптированная под новую палитру) =====
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-text-primary: #ffffff;
+      --color-text-secondary: #cbd5e1;
+      --color-text-tertiary: #94a3b8;
+      --color-background-primary: #0a1129;
+      --color-background-secondary: #0f172a;
+      --color-background-tertiary: #1e293b;
+      --color-border-primary: #1e40af;
+      --color-border-secondary: #334155;
+      
+      // Тени для темной темы
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+      --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+    }
+  }

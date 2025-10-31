@@ -1,0 +1,71 @@
+// src/components/ui/Buttons/service-section-button_flipped/service-section-button_flipped.scss
+.service-section-button-flipped {
+    position: relative;
+    overflow: hidden;
+    background: none;
+    border: 1px solid #DBE1FF;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 5px 8px;
+    white-space: nowrap;
+    
+    &:hover {
+      background-color: transparent;
+      border-color: #0C8CE9;
+    }
+  
+    .button-text {
+      position: relative;
+      transition: color 0.3s;
+      color: #00477A;
+      pointer-events: none;
+      vertical-align: middle;
+      text-align: center;
+      align-items: center;    
+
+    }
+  
+    .button-text::before,
+    .button-text::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      width: 100%;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 12px;
+      vertical-align: middle;
+    }
+  
+    .button-text::before {
+      top: 0;
+      opacity: 1;
+      vertical-align: middle;
+    }
+  
+    .button-text::after {
+      top: 100%;
+      opacity: 0;
+      color: #0C8CE9;
+      vertical-align: middle;
+    }
+  
+    /* Анимации при ховере */
+    &:hover .button-text::before {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+  
+    &:hover .button-text::after {
+      transform: translateY(-100%);
+      opacity: 1;
+    }
+  
+    .button-text span {
+      visibility: hidden;
+      opacity: 0;
+      vertical-align: middle;
+      align-items: center;    
+
+    }
+  }

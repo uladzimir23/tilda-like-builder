@@ -1,0 +1,194 @@
+@import '../../styles/utils/functions';
+@import '../../styles/utils/mixins';
+
+.home-page {
+  min-height: safari-safe-vh(100);
+}
+
+// Hero Section
+.home-hero {
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+  color: var(--color-text-inverse);
+  padding: var(--space-20) 0;
+  text-align: center;
+  
+  &__content {
+    max-width: rem(600px);
+    margin: 0 auto;
+  }
+  
+  &__title {
+    font-size: var(--text-5xl);
+    margin-bottom: var(--space-6);
+    
+    @include desktop-up {
+      font-size: var(--text-6xl);
+    }
+  }
+  
+  &__subtitle {
+    display: block;
+    font-size: var(--text-2xl);
+    opacity: 0.9;
+    margin-top: var(--space-2);
+    
+    @include desktop-up {
+      font-size: var(--text-3xl);
+    }
+  }
+  
+  &__description {
+    font-size: var(--text-xl);
+    opacity: 0.9;
+    margin-bottom: var(--space-8);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  &__actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  &__button {
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-lg);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    
+    &--primary {
+      background: var(--color-text-inverse);
+      color: var(--color-primary-600);
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+    }
+    
+    &--secondary {
+      background: transparent;
+      color: var(--color-text-inverse);
+      border-color: var(--color-text-inverse);
+      
+      &:hover {
+        background: var(--color-text-inverse);
+        color: var(--color-primary-600);
+      }
+    }
+  }
+}
+
+// Features Section
+.home-features {
+  padding: var(--space-20) 0;
+  background: var(--color-background-primary);
+  
+  &__title {
+    text-align: center;
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-12);
+    color: var(--color-text-primary);
+  }
+}
+
+.feature-card {
+  background: var(--color-background-primary);
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border-primary);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+  }
+  
+  &__icon {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-4);
+  }
+  
+  &__title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+    color: var(--color-text-primary);
+  }
+  
+  &__description {
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+}
+
+// CTA Section
+.home-cta {
+  background: var(--color-background-secondary);
+  padding: var(--space-20) 0;
+  text-align: center;
+  
+  &__content {
+    max-width: rem(500px);
+    margin: 0 auto;
+  }
+  
+  &__title {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-4);
+    color: var(--color-text-primary);
+  }
+  
+  &__description {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-8);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  &__button {
+    display: inline-block;
+    padding: var(--space-4) var(--space-8);
+    background: var(--color-primary-600);
+    color: var(--color-text-inverse);
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    font-weight: var(--font-weight-semibold);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: var(--color-primary-700);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+  }
+}
+
+// Responsive adjustments
+@include mobile-only {
+  .home-hero {
+    padding: var(--space-16) 0;
+    
+    &__title {
+      font-size: var(--text-4xl);
+    }
+    
+    &__actions {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    &__button {
+      width: 100%;
+      max-width: rem(250px);
+    }
+  }
+  
+  .home-features {
+    padding: var(--space-12) 0;
+  }
+}

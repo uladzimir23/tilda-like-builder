@@ -1,0 +1,110 @@
+.hero-button-primary {
+    position: relative;
+    width: 200px;
+    padding: 16px 32px;
+    font-size: 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+    
+    .button-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    
+    .button-text {
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    
+    .button-icon {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    
+    .button-shine {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+      );
+      transition: left 0.8s ease;
+      z-index: 1;
+    }
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(102, 126, 234, 0.4);
+      
+      .button-content {
+        transform: translateX(4px);
+      }
+      
+      .button-icon {
+        transform: translateX(4px) rotate(-45deg);
+      }
+      
+      .button-shine {
+        left: 100%;
+      }
+    }
+    
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+    }
+  }
+  
+  // Адаптация для разных размеров
+  @media (max-width: 1199px) {
+    .hero-button-primary {
+      width: 180px;
+      
+      &:hover .button-icon {
+        transform: translateX(3px) rotate(-45deg);
+      }
+    }
+  }
+  
+  // Поддержка reduced motion
+  @media (prefers-reduced-motion: reduce) {
+    .hero-button-primary {
+      transition: opacity 0.4s ease;
+      
+      &:hover {
+        transform: none;
+      }
+      
+      .button-content,
+      .button-icon {
+        transition: none;
+      }
+    }
+  }

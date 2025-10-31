@@ -1,0 +1,151 @@
+// Общие переменные и миксины
+$primary-color: #081862;
+$secondary-color: #0c8ce9;
+$accent-color: #0b31e1;
+$background-light: #f0f9ff;
+$background-mobile: #f9f8fd;
+$text-light: #f9f8fd;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-column-reverce {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+@mixin flex-row {
+  display: flex;
+  flex-direction: row;
+}
+@mixin flex-row-reverce {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+  
+
+@mixin absolute-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+// Базовые стили для всех компонентов
+.hero-section {
+  width: 100%;
+  
+  .hero-artboard {
+    width: 100%;
+    position: relative;
+  }
+}
+
+// Общие стили компонентов
+.hero-content {
+  width: 100%;
+  min-height: 100vh;
+  @include flex-column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.title-group {
+  position: relative;
+  text-align: center;
+  margin-bottom: 40px;
+  
+  .hero-title {
+    position: relative;
+    color: $primary-color;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -1px;
+    text-align: left;
+    white-space: pre-line;
+    margin: 0;
+  }
+  
+  .hero-sync {
+    position: absolute;
+    color: $accent-color;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, $secondary-color, $accent-color);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+.bottom-group {
+  align-items: left;
+  gap: 30px;
+
+  .hero-description {
+    color: $primary-color;
+    opacity: 0.5;
+    font-weight: 300;
+    line-height: 1.2;
+    text-align: left;
+    width: fit-content;
+    white-space: pre-line;
+  }
+}
+
+/* 3. Border Reveal */
+.btn-border-reveal {
+  background-color: transparent;
+  color: #9b59b6;
+  border: 2px solid #9b59b6;
+  position: relative;
+}
+
+
+.hero-button {
+  padding: 15px 30px;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: inherit;
+  width: 100%;
+  transition: all 0.6 ease;
+  
+  &.primary {
+    background-color: $secondary-color;
+    color: $text-light;
+    
+    &:hover {
+      color: #0c8ce9;
+      background: #E6F7FD;
+      border-radius: 20px;
+      box-shadow: inset 0px 0px 3px #359dff80;
+      border: 1px solid #359dff80;
+      scale: 0.98;
+    }
+  }
+  
+  &.secondary {
+    background-color: lighten($background-mobile, 2%);
+    color: $secondary-color;
+    border: 1.5px solid $secondary-color;
+    
+    &:hover {
+      box-shadow: 0 4px 12px rgba($secondary-color, 0.3);
+      border-radius: 50px;
+    }
+  }
+}

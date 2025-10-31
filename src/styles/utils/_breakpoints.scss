@@ -1,0 +1,29 @@
+// ===== BREAKPOINTS =====
+$breakpoints: (
+  'mobile': 320px,
+  'tablet': 768px,
+  'desktop': 1024px,
+  'large': 1440px,
+  'xlarge': 1920px
+);
+
+// ===== SAFARI SPECIFIC BREAKPOINTS =====
+$safari-devices: (
+  'iphone-se': 320px,
+  'iphone-8': 375px,
+  'iphone-8-plus': 414px,
+  'iphone-12': 390px,
+  'iphone-12-pro-max': 428px,
+  'ipad-portrait': 768px,
+  'ipad-landscape': 1024px,
+  'ipad-pro': 1024px
+);
+
+// Миксин для специфичных Safari устройств
+@mixin safari-device($device) {
+  @if map-has-key($safari-devices, $device) {
+    @media (max-width: #{map-get($safari-devices, $device)}) and (-webkit-min-device-pixel-ratio: 2) {
+      @content;
+    }
+  }
+}

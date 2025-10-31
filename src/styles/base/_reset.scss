@@ -1,0 +1,97 @@
+// Modern CSS Reset with enhanced Safari support
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-overflow-scrolling: touch; // Safari smooth scroll
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeSpeed;
+}
+
+// Better image handling
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+// Safari button fixes
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none; // Remove default Safari styles
+  -webkit-tap-highlight-color: transparent; // Remove tap highlight
+}
+
+// Form elements Safari fixes
+input,
+textarea,
+select {
+  font: inherit;
+  -webkit-appearance: none; // Remove default Safari styles
+  border-radius: 0; // Reset border radius
+  
+  // Prevent zoom on focus in iOS Safari
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+// Remove default focus styles and add custom
+*:focus {
+  outline: none;
+}
+
+// Custom focus visible polyfill for Safari
+.focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+// List reset
+ul,
+ol {
+  list-style: none;
+}
+
+// Link reset
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// Table reset
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+// Remove animations for reduced motion
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

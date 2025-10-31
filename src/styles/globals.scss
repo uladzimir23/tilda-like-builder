@@ -1,0 +1,99 @@
+@import './utils/functions';
+@import './utils/mixins';
+@import './utils/breakpoints';
+@import './utils/safari-fixes';
+@import './utils/scaling'; // Добавляем scaling утилиты
+
+@import './base/reset';
+@import './base/typography';
+@import './base/variables';
+
+@import './utils/responsive-grid';
+
+// src/styles/globals.scss
+@import './fonts.scss';
+
+// Переменные для шрифтов
+$font-family-base: 'TASA Orbiter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// Глобальные стили
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family-base;
+  font-weight: $font-weight-normal;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Типографика
+h1, h2, h3, h4, h5, h6, span, a, p {
+  font-family: $font-family-base;
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+
+// Базовые стили для html с учетом масштабирования
+html {
+  // Базовый размер для rem - 16px, но будет переопределен JavaScript'ом
+  font-size: 16px; /* 1rem = 16px */
+  
+  // Safari фикс для плавного скролла
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  
+  // Фикс для 100vh в мобильном Safari
+  height: stretch;
+  height: -webkit-fill-available;
+  
+  // CSS переменная для масштаба (будет установлена JavaScript'ом)
+  --viewport-scale: 1;
+}
+
+// Базовые стили для body с учетом масштабирования
+body {
+  // Используем безопасную высоту для Safari
+  min-height: 100vh;
+  min-height: safari-safe-vh(100);
+  
+  // Фиксы для Safari
+  -webkit-overflow-scrolling: touch;
+  
+  // Базовые стили
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-background-primary);
+  
+  // Плавные переходы при изменении масштаба
+  transition: font-size 0.3s ease;
+}
+
+// Utility classes for common patterns
+.sr-only {
+  @include visually-hidden;
+}
+
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
